@@ -11,6 +11,28 @@ Bu klasördeki sürüm, orijinal ngPost v4.16'nın **Rust ile yeniden yazılmı�
 birebir aynı işi yapmak: aynı komutlar, aynı `ngPost.conf` ayarları, aynı çıktı, aynı çıkış kodları.
 Arayüz yok (GUI yok), sadece komut satırı var.
 
+## İndirme (hazır exe)
+
+Kendin derlemek istemiyorsan hazır tek dosyalık exe'yi indir:
+
+- **İndir:** [ngpost-rs.exe](https://github.com/hayalperestr/ngpost-rs/releases/latest/download/ngpost-rs.exe)
+- **Sürüm:** 4.16.0 (Windows x64)
+- **Boyut:** yaklaşık 1.1 MB
+- **SHA-256:** `482497a00263e548ef946b68299bb0fe7566e5da3779953d1dfa54fcdbe0369d`
+
+Exe kendi kendine yeter: tek koşul 64 bit Windows 10 veya üstü; yanına DLL koymak ya
+da VC++ Redistributable kurmak gerekmez. Exe'yi bir klasöre koy, o klasörde terminal aç
+ve `ngpost-rs.exe --help` çalıştır. `ngPost.conf` ayar dosyası komutu çalıştırdığın
+klasörde aranır (başka yerdeki dosya için `-c <yol>` ver). Dış araçlar sadece ilgili
+özellik için gerekir: `--compress` için `Rar.exe`, `--gen_par2` için `par2.exe`.
+
+```powershell
+.\ngpost-rs.exe -S "kullanici:sifre@@@news.sunucun.com:563:4:ssl" -g alt.binaries.test ^
+  -i "C:\paylas\film.mkv" -o "C:\nzb\film.nzb"
+```
+
+Kılavuzun geri kalanı, derlenmiş exe için de aynen geçerlidir.
+
 ---
 
 ## 1. Derleme

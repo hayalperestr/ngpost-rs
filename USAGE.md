@@ -10,6 +10,28 @@ This version in this folder is a **Rust rewrite** of the original ngPost v4.16. 
 is to do exactly the same job: the same commands, the same `ngPost.conf` settings, the
 same output, the same exit codes. There is no interface (no GUI), command line only.
 
+## Download (prebuilt exe)
+
+If you do not want to build it yourself, grab the ready-made single-file executable:
+
+- **Download:** [ngpost-rs.exe](https://github.com/hayalperestr/ngpost-rs/releases/latest/download/ngpost-rs.exe)
+- **Version:** 4.16.0 (Windows x64)
+- **Size:** about 1.1 MB
+- **SHA-256:** `482497a00263e548ef946b68299bb0fe7566e5da3779953d1dfa54fcdbe0369d`
+
+The exe is self-contained: 64-bit Windows 10 or newer is the only requirement, no DLLs
+and no VC++ redistributable. Put it in any folder, open a terminal there and run
+`ngpost-rs.exe --help`; the config file `ngPost.conf` is read from the folder you run
+the command from (or pass one with `-c <path>`). External tools are needed only for
+their features: `Rar.exe` for `--compress`, `par2.exe` for `--gen_par2`.
+
+```powershell
+.\ngpost-rs.exe -S "user:pass@@@news.yourserver.com:563:4:ssl" -g alt.binaries.test ^
+  -i "C:\share\movie.mkv" -o "C:\nzb\movie.nzb"
+```
+
+The rest of this guide applies to the exe exactly as it does to a freshly built binary.
+
 ---
 
 ## 1. Building
