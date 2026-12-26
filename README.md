@@ -31,21 +31,50 @@ with nothing but 64-bit Windows 10+ - no VC++ redistributable, no DLLs beside it
 External tools are needed only for their features: `Rar.exe` (or 7-Zip) for
 `--compress`, `par2.exe` for `--gen_par2`.
 
-## Run
+## Using the prebuilt exe
+
+Put `ngpost-rs.exe` in any folder and open a terminal there. No installation, no DLLs,
+64-bit Windows 10 or newer. `ngPost.conf` is read from the folder you run the command
+from (or pass `-c <path>`); without it the program warns and uses defaults, so give the
+server with `-S`.
 
 ```powershell
-ngpost-rs -i <file|folder> [-o out\name.nzb] -S user:pass@@@host:port:nbcons:ssl ...
-ngpost-rs --auto <folder> --compress
-ngpost-rs --monitor <folder> --compress
-ngpost-rs --check <file.nzb>
+# help / version
+.\ngpost-rs.exe --help
+.\ngpost-rs.exe --version
+
+# plain post: one file to one NZB
+.\ngpost-rs.exe -S "user:pass@@@news.yourserver.com:563:4:ssl" ^
+  -g alt.binaries.test -f me@example.com ^
+  -i "C:\share\movie.mkv" -o "C:\nzb\movie.nzb"
+
+# folder, compressed, random name + password, 10% par2, 500 MB parts
+.\ngpost-rs.exe -S "user:pass@@@news.yourserver.com:563:4:ssl" -g alt.binaries.test ^
+  --compress --gen_name --gen_pass --gen_par2 --par2_pct 10 ^
+  --rar_path "C:\Program Files\WinRAR\Rar.exe" --rar_size 500 ^
+  -i "C:\share\movie" -o "C:\nzb\movie.nzb"
+
+# automatic: post each file in a folder separately, using PACK from the config
+.\ngpost-rs.exe --auto "C:\share\incoming" --pack --rm_posted --disp_progress FILES
+
+# monitor a folder and post whatever arrives (Ctrl+C to stop)
+.\ngpost-rs.exe --monitor "C:\share\inbox" --pack --rm_posted --disp_progress FILES
+
+# check that the articles of an NZB still exist on the server
+.\ngpost-rs.exe --check "C:\nzb\movie.nzb"
 ```
+
+Server spec: `-S user:pass@@@host:port:connections:ssl` (or `nossl` for port 119),
+comma-separated groups with `-g`, repeatable `-i`. Multiple servers can be given with
+repeated `-S`, or configured as `[SERVER]` blocks in `ngPost.conf`. `--compress` needs
+`Rar.exe` (or 7-Zip), `--gen_par2` needs `par2.exe`.
 
 `ngPost.conf` in the working directory is read exactly like the original
 (`nzbPath`, `TMP_DIR`, `TMP_RAM`, `TMP_RAM_RATIO`, `RAR_PATH`, `RAR_SIZE`, `RAR_MAX`,
 `RAR_PASS`, `PAR2_PATH`, `PAR2_PCT`, `PAR2_ARGS`, `PACK`, `META`, `PROXY_SOCKS5`,
-`MONITOR_*`, `article_size`, `LENGTH_NAME`, `LENGTH_PASS`, ...). `--help` lists the
-CLI flags. The full reference, recipes, exit codes and troubleshooting are in
-[USAGE.md](USAGE.md).
+`MONITOR_*`, `article_size`, `LENGTH_NAME`, `LENGTH_PASS`, ...). `--help` lists every
+CLI flag; the full reference, recipes, exit codes and troubleshooting are in
+[USAGE.md](USAGE.md) (English) and [KULLANIM.md](KULLANIM.md) (Türkçe).
 
 ## Parity
 
