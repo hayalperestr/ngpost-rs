@@ -9,6 +9,11 @@ Original project: <https://github.com/mbruel/ngPost>
 - Usage guide (English): [USAGE.md](USAGE.md)
 - Kullanım kılavuzu (Türkçe): [KULLANIM.md](KULLANIM.md)
 
+## Download
+
+Prebuilt 64-bit Windows binary (single file, no VC++ redistributable needed):
+[ngpost-rs.exe](https://github.com/hayalperestr/ngpost-rs/releases/latest/download/ngpost-rs.exe)
+
 ## Build
 
 ```powershell
