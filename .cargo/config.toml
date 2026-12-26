@@ -1,0 +1,4 @@
+# Link the C runtime statically so the produced exe needs nothing but Windows
+# itself: no VC++ redistributable (VCRUNTIME140.dll) needed on the other machine.
+[build]
+rustflags = ["-C", "target-feature=+crt-static"]

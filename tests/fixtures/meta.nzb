@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
+<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
+  <head>
+    <meta type="password">secret</meta>
+  </head>
+
+  <file poster="fixed@example.com" date="1795118176" subject="[1/1] - &quot;fileB.bin&quot; yEnc (1/1) 1000">
+    <groups>
+      <group>alt.binaries.obf</group>
+    </groups>
+    <segments>
+      <segment bytes="1000" number="1">76f259642dd940f4941d74b862f67444@ngPost</segment>
+    </segments>
+  </file>
+</nzb>

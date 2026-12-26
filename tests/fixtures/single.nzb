@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
+<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
+  <file poster="tester@example.com" date="1795118064" subject="[1/1] - &quot;test.bin&quot; yEnc (1/4) 16384">
+    <groups>
+      <group>alt.binaries.test</group>
+    </groups>
+    <segments>
+      <segment bytes="4096" number="1">48e3013d2dda4599b947df2f34b4d739@ngPost</segment>
+      <segment bytes="4096" number="2">dbd5867af0c7422b8091698a3242a07b@ngPost</segment>
+      <segment bytes="4096" number="3">772d2e45c9c24fcf87178a3e76cefe05@ngPost</segment>
+      <segment bytes="4096" number="4">065940b47b5a42dfad34a70f8483eb10@ngPost</segment>
+    </segments>
+  </file>
+</nzb>

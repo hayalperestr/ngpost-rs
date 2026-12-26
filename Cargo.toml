@@ -1,0 +1,13 @@
+[package]
+name = "ngpost-rs"
+version = "4.16.0"
+edition = "2021"
+description = "Clean-room Rust reimplementation of ngPost v4.16 CLI"
+license = "MIT"
+
+[dependencies]
+rand = "0.8"
+native-tls = "0.2"
+
+[profile.release]
+opt-level = 3

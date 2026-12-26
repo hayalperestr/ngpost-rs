@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
+<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
+  <file poster="fixed@example.com" date="1795118157" subject="[1/2] - &quot;fileA.dat&quot; yEnc (1/2) 5000">
+    <groups>
+      <group>alt.binaries.test</group>
+      <group>alt.binaries.misc</group>
+    </groups>
+    <segments>
+      <segment bytes="4096" number="1">1c8032a4aece4ced9efe8d52989ebda6@ngPost</segment>
+      <segment bytes="904" number="2">426d87aa8ac5428fbea92af83a8a8876@ngPost</segment>
+    </segments>
+  </file>
+  <file poster="fixed@example.com" date="1795118157" subject="[2/2] - &quot;fileB.bin&quot; yEnc (1/1) 1000">
+    <groups>
+      <group>alt.binaries.test</group>
+      <group>alt.binaries.misc</group>
+    </groups>
+    <segments>
+      <segment bytes="1000" number="1">71cf2795d2cb4d6db96b693f749525c7@ngPost</segment>
+    </segments>
+  </file>
+</nzb>
